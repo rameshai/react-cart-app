@@ -3,15 +3,38 @@ import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 export default function Navbar({ cartCount, openCart }) {
-  const [openMenu, setOpenMenu] = useState(false);
+  const [openMenu, setOpenMenu] = useState(false);       // Dropdown for categories
+  const [mobileOpen, setMobileOpen] = useState(false);   // Mobile menu toggle
 
   return (
     <nav className="nav-container">
+      {/* Logo */}
       <h2 className="logo">QuickCart</h2>
-      <ul className="nav-links">
-        <li><Link to="/">Products</Link></li>
-        <li><Link to="/contact">Contact</Link></li>
-        <li className="dropdown" onMouseEnter={() => setOpenMenu(true)} onMouseLeave={() => setOpenMenu(false)}>
+
+      {/* Mobile Hamburger Button */}
+      <div
+        className="mobile-menu-btn"
+        onClick={() => setMobileOpen(!mobileOpen)}
+      >
+        ☰
+      </div>
+
+      {/* Navigation Links */}
+      <ul className={`nav-links ${mobileOpen ? "mobile-open" : ""}`}>
+        <li>
+          <Link to="/" onClick={() => setMobileOpen(false)}>Products</Link>
+        </li>
+        <li>
+          <Link to="/contact" onClick={() => setMobileOpen(false)}>Contact</Link>
+        </li>
+
+        {/* Dropdown */}
+        <li
+          className="dropdown"
+          onMouseEnter={() => setOpenMenu(true)}
+          onMouseLeave={() => setOpenMenu(false)}
+          onClick={() => setOpenMenu(!openMenu)} // mobile toggle
+        >
           <span className="dropdown-title">Categories ▾</span>
           {openMenu && (
             <div className="dropdown-content">
@@ -22,6 +45,8 @@ export default function Navbar({ cartCount, openCart }) {
             </div>
           )}
         </li>
+
+        {/* Cart Button */}
         <li>
           <button className="cart-btn" onClick={openCart}>
             🛒 Cart <span className="count">{cartCount}</span>
